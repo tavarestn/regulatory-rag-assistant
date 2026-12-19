@@ -1,0 +1,3 @@
+pytest>=8.0
+# optional, for generated answers
+anthropic>=0.40

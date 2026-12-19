@@ -1,0 +1,16 @@
+hit@1 67%  hit@3 80%  MRR 0.73
+ 2  Art. 27                  Quem é considerado pessoa exposta politicamente?
+ 1  Art. 24                  Até onde deve ir a análise da cadeia societária de um cliente pessoa j
+ 1  Art. 25                  Qual o percentual mínimo de participação societária para identificar o
+ 1  Art. 67                  Por quanto tempo as informações de conhecimento do cliente devem ser c
+ 1  Art. 33                  Que informações registrar em operações com recursos em espécie acima d
+ 2  Art. 34                  O que fazer no depósito em espécie de cinquenta mil reais ou mais?
+ -  Art. 9º                  A instituição precisa indicar ao Banco Central um diretor responsável 
+ 1  Art. 63                  O que deve conter o relatório de avaliação de efetividade?
+ 1  Art. 23                  Posso iniciar a relação de negócios antes de concluir a identificação 
+ 1  Regulamento, Art. 39-B   Quando os recursos de uma transação Pix devem ser bloqueados cautelarm
+ -  Regulamento, Art. 32     Quais são as obrigações dos participantes do Pix?
+ -  Art. 3º                  O que a política de segurança cibernética deve contemplar no mínimo?
+ 1  Art. 10                  Com que frequência a política de segurança cibernética e o plano de re
+ 1  Art. 8º                  Qual a data-base do relatório anual sobre o plano de resposta a incide
+ 1  Art. 23                  Por quanto tempo os documentos da política de segurança cibernética fi
