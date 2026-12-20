@@ -1,10 +1,14 @@
 name: release
 
-# Publishes to PyPI when a version tag (v0.1.0, v0.2.0, ...) is pushed.
+# Publishes to PyPI when the version in pyproject.toml changes on main (or a v* tag is pushed).
+# A version already on PyPI is skipped, so re-runs are harmless.
 # Uses PyPI "trusted publishing": no password or token is stored in the repo.
 on:
   push:
+    branches: [main]
+    paths: ["pyproject.toml", ".github/workflows/release.yml"]
     tags: ["v*"]
+  workflow_dispatch:
 
 jobs:
   pypi:
@@ -19,3 +23,5 @@ jobs:
           python-version: "3.12"
       - run: pip install build && python -m build
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
