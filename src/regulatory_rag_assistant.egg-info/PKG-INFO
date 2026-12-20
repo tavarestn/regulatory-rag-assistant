@@ -1,0 +1,110 @@
+Metadata-Version: 2.4
+Name: regulatory-rag-assistant
+Version: 0.1.0
+Summary: Ask about Brazilian Central Bank AML, Pix and cybersecurity rules and get answers that cite the article.
+Author: Antonio Tavares
+License-Expression: MIT
+Project-URL: Homepage, https://github.com/tavarestn/regulatory-rag-assistant
+Project-URL: Issues, https://github.com/tavarestn/regulatory-rag-assistant/issues
+Keywords: rag,regulation,compliance,aml,banco-central,bcb,pix,citations
+Classifier: Programming Language :: Python :: 3
+Classifier: Natural Language :: Portuguese (Brazilian)
+Classifier: Intended Audience :: Financial and Insurance Industry
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Provides-Extra: llm
+Requires-Dist: anthropic>=0.40; extra == "llm"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Dynamic: license-file
+
+# Regulatory RAG Assistant (Brazil)
+
+![tests](https://github.com/tavarestn/regulatory-rag-assistant/actions/workflows/ci.yml/badge.svg)
+![python](https://img.shields.io/badge/python-3.12-blue)
+![llm](https://img.shields.io/badge/LLM-optional-purple)
+![data](https://img.shields.io/badge/data-Banco%20Central%20do%20Brasil-009c3b)
+
+**Ask a question about Brazilian AML, Pix or cybersecurity rules and get an answer that cites the
+exact article it came from.**
+
+Compliance analysts spend a lot of time looking up "what does the rule actually say". Generic chatbots
+answer confidently and cite nothing. This assistant retrieves the relevant articles first and only
+answers from them, with a citation for every claim.
+
+## Example
+
+```
+$ python -m regrag.answer "Por quanto tempo devo guardar as informações de KYC?"
+
+> As instituições referidas no art. 1º devem manter à disposição do Banco Central do Brasil e
+> conservar pelo período mínimo de dez anos:
+> I - as informações coletadas nos procedimentos destinados a conhecer os clientes [...]
+> — Circular N° 3.978, Art. 67
+```
+
+Note that the question says "guardar" and "KYC", while the rule says "conservar" and "conhecer os
+clientes". A small synonym layer bridges everyday and industry vocabulary to regulatory language.
+
+## Corpus
+
+Downloaded from the Central Bank of Brazil's public API (Brazilian legal texts are public domain):
+
+| Regulation | Subject | Articles |
+|---|---|---|
+| Circular 3.978/2020 | AML/CFT policy, KYC, PEPs, beneficial owners, monitoring, record keeping | 72 |
+| Resolução BCB 1/2020 | Pix payment scheme and its Regulation (annex numbered separately) | 226 |
+| Resolução CMN 4.893/2021 | Cybersecurity policy, incident response, cloud outsourcing | 31 |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[BCB public API] --> B[Clean HTML<br/>split into articles<br/>annex numbered apart]
+    B --> C[(Article index<br/>BM25)]
+    Q[Question] --> E[Synonym expansion] --> C
+    C --> T[Top articles]
+    T --> X[Extractive answer<br/>offline]
+    T --> L[LLM answer<br/>optional]
+    L --> V{Every citation<br/>in retrieved set?}
+    V -- no --> R[Rejected]
+    V -- yes --> OK[Answer + citations]
+```
+
+- **Retrieval:** BM25 with accent folding, stopwords and light stemming. No embeddings, no external
+  service, fully inspectable.
+- **Extractive mode** (default, offline): the article's main sentence plus its most relevant
+  paragraphs, each with its citation.
+- **Generative mode** (optional, `ANTHROPIC_API_KEY`): the model answers only from the retrieved
+  excerpts, and any answer that cites an article it was not given is rejected.
+
+## Evaluation
+
+15 hand-labelled questions with the article that answers them ([data/eval_questions.json](data/eval_questions.json)):
+
+| Metric | Score |
+|---|---|
+| Correct article ranked first | 67% |
+| Correct article in top 3 | 80% |
+| Mean reciprocal rank | 0.73 |
+
+Misses come from long, list-shaped articles (for example "what must the cybersecurity policy contain")
+and broad questions. Next steps: hybrid retrieval with embeddings, and indexing paragraphs as well as articles.
+
+## Run it
+
+```bash
+git clone https://github.com/tavarestn/regulatory-rag-assistant.git
+cd regulatory-rag-assistant
+pip install -r requirements.txt
+PYTHONPATH=src python -m regrag.fetch        # refresh the corpus from the BCB API
+PYTHONPATH=src python -m regrag.answer "Quem é considerado pessoa exposta politicamente?"
+PYTHONPATH=src python -m regrag.evaluate
+pytest -q
+```
+
+> Informational only, not legal advice. Always check the consolidated text on the Central Bank website.
+
+---
+Built by **Antonio Tavares**: KYC, financial crime, data and AI automation.

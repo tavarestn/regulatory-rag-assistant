@@ -15,7 +15,7 @@ answers from them, with a citation for every claim.
 ## Example
 
 ```
-$ python -m regrag.answer "Por quanto tempo devo guardar as informações de KYC?"
+$ regrag "Por quanto tempo devo guardar as informações de KYC?"
 
 > As instituições referidas no art. 1º devem manter à disposição do Banco Central do Brasil e
 > conservar pelo período mínimo de dez anos:
@@ -73,13 +73,24 @@ and broad questions. Next steps: hybrid retrieval with embeddings, and indexing 
 
 ## Run it
 
+Install from GitHub (no clone needed; the corpus ships inside the package):
+
+```bash
+pip install "regulatory-rag-assistant @ git+https://github.com/tavarestn/regulatory-rag-assistant"
+regrag "Quem é considerado pessoa exposta politicamente?"
+regrag-eval                                  # retrieval quality on the labelled questions
+regrag-fetch                                 # download a fresh corpus from the BCB API into ./data/corpus
+```
+
+Add `[llm]` to the install and set `ANTHROPIC_API_KEY` for generated answers; every citation is still
+checked against the retrieved articles. Once the package is on PyPI, `pip install regulatory-rag-assistant` is enough.
+
+Or work from a clone:
+
 ```bash
 git clone https://github.com/tavarestn/regulatory-rag-assistant.git
 cd regulatory-rag-assistant
-pip install -r requirements.txt
-PYTHONPATH=src python -m regrag.fetch        # refresh the corpus from the BCB API
-PYTHONPATH=src python -m regrag.answer "Quem é considerado pessoa exposta politicamente?"
-PYTHONPATH=src python -m regrag.evaluate
+pip install -e ".[dev]"
 pytest -q
 ```
 

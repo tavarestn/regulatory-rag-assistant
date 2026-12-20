@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regulatory-rag-assistant"
+version = "0.1.0"
+description = "Ask about Brazilian Central Bank AML, Pix and cybersecurity rules and get answers that cite the article."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Antonio Tavares" }]
+keywords = ["rag", "regulation", "compliance", "aml", "banco-central", "bcb", "pix", "citations"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Portuguese (Brazilian)",
+  "Intended Audience :: Financial and Insurance Industry",
+]
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+regrag = "regrag.answer:main"
+regrag-eval = "regrag.evaluate:main"
+regrag-fetch = "regrag.fetch:main"
+
+[project.urls]
+Homepage = "https://github.com/tavarestn/regulatory-rag-assistant"
+Issues = "https://github.com/tavarestn/regulatory-rag-assistant/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+regrag = ["data/*.json", "data/corpus/*.json"]

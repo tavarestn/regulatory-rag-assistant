@@ -2,11 +2,8 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
-
+from .paths import data_dir
 from .retrieve import Index
-
-ROOT = Path(__file__).resolve().parents[2]
 
 
 def evaluate(index: Index, questions: list[dict], k: int = 5) -> dict:
@@ -24,9 +21,13 @@ def evaluate(index: Index, questions: list[dict], k: int = 5) -> dict:
     }
 
 
-if __name__ == "__main__":
-    idx = Index(ROOT / "data" / "corpus")
-    res = evaluate(idx, json.loads((ROOT / "data" / "eval_questions.json").read_text()))
+def main() -> None:
+    idx = Index(data_dir() / "corpus")
+    res = evaluate(idx, json.loads((data_dir() / "eval_questions.json").read_text()))
     print(f"hit@1 {res['hit@1']:.0%}  hit@3 {res['hit@3']:.0%}  MRR {res['mrr']:.2f}")
     for r in res["rows"]:
         print(f"{r['rank'] or '-':>2}  {r['article']:<24} {r['q'][:70]}")
+
+
+if __name__ == "__main__":
+    main()

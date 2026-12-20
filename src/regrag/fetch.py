@@ -62,6 +62,7 @@ def _split(text: str, doc_id: str, prefix: str) -> list[dict]:
 
 
 def fetch(out_dir: str | Path = "data/corpus") -> list[Path]:
+    """Download the rules from the Central Bank API into out_dir (default: ./data/corpus)."""
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     paths = []
     for tipo, numero, doc_id, subject in CORPUS:
@@ -79,5 +80,9 @@ def fetch(out_dir: str | Path = "data/corpus") -> list[Path]:
     return paths
 
 
-if __name__ == "__main__":
+def main() -> None:
     fetch()
+
+
+if __name__ == "__main__":
+    main()

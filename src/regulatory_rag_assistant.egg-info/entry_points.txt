@@ -1,0 +1,4 @@
+[console_scripts]
+regrag = regrag.answer:main
+regrag-eval = regrag.evaluate:main
+regrag-fetch = regrag.fetch:main

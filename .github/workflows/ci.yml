@@ -16,3 +16,5 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: pytest -q
+      - name: package builds and installs
+        run: pip install build && python -m build && pip install dist/*.whl && cd /tmp && regrag "Quem é considerado pessoa exposta politicamente?" && regrag-eval

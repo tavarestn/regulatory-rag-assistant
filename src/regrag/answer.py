@@ -14,9 +14,9 @@ import re
 import sys
 from pathlib import Path
 
+from .paths import data_dir
 from .retrieve import Hit, Index, tokenize
 
-ROOT = Path(__file__).resolve().parents[2]
 DISCLAIMER = "Informational only, not legal advice. Check the consolidated text on the Central Bank website."
 
 
@@ -78,7 +78,11 @@ def check_citations(text: str, hits: list[Hit]) -> None:
         raise ValueError("Answer has no citations.")
 
 
-if __name__ == "__main__":
-    idx = Index(ROOT / "data" / "corpus")
+def main() -> None:
+    idx = Index(data_dir() / "corpus")
     q = " ".join(sys.argv[1:]) or "Quem é considerado pessoa exposta politicamente?"
     print(generative(q, idx) if os.getenv("ANTHROPIC_API_KEY") else extractive(q, idx))
+
+
+if __name__ == "__main__":
+    main()
