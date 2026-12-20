@@ -1,5 +1,6 @@
 # Regulatory RAG Assistant (Brazil)
 
+[![PyPI](https://img.shields.io/pypi/v/regulatory-rag-assistant)](https://pypi.org/project/regulatory-rag-assistant/)
 ![tests](https://github.com/tavarestn/regulatory-rag-assistant/actions/workflows/ci.yml/badge.svg)
 ![python](https://img.shields.io/badge/python-3.12-blue)
 ![llm](https://img.shields.io/badge/LLM-optional-purple)
