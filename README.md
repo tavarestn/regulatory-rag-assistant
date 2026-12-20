@@ -73,17 +73,17 @@ and broad questions. Next steps: hybrid retrieval with embeddings, and indexing 
 
 ## Run it
 
-Install from GitHub (no clone needed; the corpus ships inside the package):
+Install from [PyPI](https://pypi.org/project/regulatory-rag-assistant/) (the corpus ships inside the package):
 
 ```bash
-pip install "regulatory-rag-assistant @ git+https://github.com/tavarestn/regulatory-rag-assistant"
+pip install regulatory-rag-assistant
 regrag "Quem é considerado pessoa exposta politicamente?"
 regrag-eval                                  # retrieval quality on the labelled questions
 regrag-fetch                                 # download a fresh corpus from the BCB API into ./data/corpus
 ```
 
 Add `[llm]` to the install and set `ANTHROPIC_API_KEY` for generated answers; every citation is still
-checked against the retrieved articles. Once the package is on PyPI, `pip install regulatory-rag-assistant` is enough.
+checked against the retrieved articles.
 
 Or work from a clone:
 
