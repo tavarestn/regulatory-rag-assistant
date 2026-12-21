@@ -5,6 +5,7 @@
 ![python](https://img.shields.io/badge/python-3.12-blue)
 ![llm](https://img.shields.io/badge/LLM-optional-purple)
 ![data](https://img.shields.io/badge/data-Banco%20Central%20do%20Brasil-009c3b)
+![license](https://img.shields.io/badge/license-MIT-green)
 
 **Ask a question about Brazilian AML, Pix or cybersecurity rules and get an answer that cites the
 exact article it came from.**
