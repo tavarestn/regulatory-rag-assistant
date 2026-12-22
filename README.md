@@ -10,6 +10,13 @@
 **Ask a question about Brazilian AML, Pix or cybersecurity rules and get an answer that cites the
 exact article it came from.**
 
+| | |
+|---|---|
+| **Problem** | Generic chatbots answer regulatory questions confidently and cite nothing. |
+| **Solution** | BM25 retrieval over 329 articles of three Central Bank rules (AML/KYC, Pix, cybersecurity); the answer comes only from retrieved articles, each cited. |
+| **Result** | Correct article in the top 3 for 80% of 15 hand-labelled questions (MRR 0.73), no embeddings or API key needed. |
+| **Try it** | `pip install regulatory-rag-assistant` then `regrag "Por quanto tempo devo guardar as informações de KYC?"` |
+
 Compliance analysts spend a lot of time looking up "what does the rule actually say". Generic chatbots
 answer confidently and cite nothing. This assistant retrieves the relevant articles first and only
 answers from them, with a citation for every claim.
